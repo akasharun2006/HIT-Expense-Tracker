@@ -1,170 +1,126 @@
-# HIT Expense Tracker – System Architecture
+                                    HIT Expense Tracker – System Architecture
 
-## 1. Project Overview
 
-HIT Expense Tracker is a web-based application developed to manage personal expenses and income. It helps users track their daily transactions, manage budgets, view financial reports and understand their spending habits.
+                                   ┌──────────────────────────┐
+                                   │            USER          │
+                                   └────────────┬─────────────┘
+                                                │
+                                                ▼
+                                   ┌──────────────────────────┐
+                                   │       REACT.JS FRONTEND  │
+                                   └────────────┬─────────────┘
+                                                │
+                                                ▼
+                                   ┌──────────────────────────┐
+                                   │   NODE.JS + EXPRESS API  │
+                                   └────────────┬─────────────┘
+                                                │
+                                                ▼
+                                   ┌──────────────────────────┐
+                                   │      AUTHENTICATION &    │
+                                   │        VALIDATION        │
+                                   └────────────┬─────────────┘
+                                                │
+                                                ▼
+                                   ┌──────────────────────────┐
+                                   │    BACKEND PROCESSING    │
+                                   └────────────┬─────────────┘
+                                                │
+                                       ┌────────┴────────┐
+                                       ▼                   ▼
+                              ┌──────────────────┐  ┌──────────────────┐
+                              │    POSTGRESQL    │  │ AI INTEGRATION   │
+                              │     DATABASE     │  │                  │
+                              │                  │  │ • Receipt Scan   │
+                              │                  │  │ • AI Insights    │
+                              │                  │  │ • Chatbot        │
+                              └────────┬─────────┘  └────────┬─────────┘
+                                        │                     │
+                                        └──────────┬──────────┘
+                                                   ▼
+                                        ┌──────────────────────────┐
+                                        │       API RESPONSE       │
+                                        └────────────┬─────────────┘
+                                                     │
+                                                     ▼
+                                        ┌──────────────────────────┐
+                                        │    USER DASHBOARD        │
+                                        └──────────────────────────┘
 
-The application also includes AI-based features such as receipt scanning, quick transaction entry and monthly financial insights.
 
-## 2. Technology Stack
 
-| Layer | Technologies |
-|---|---|
-| Frontend | React.js, TypeScript, Vite |
-| UI Design | Tailwind CSS, shadcn/ui |
-| Backend | Node.js, Express.js |
-| Database | PostgreSQL |
-| ORM | Prisma |
-| Authentication | JWT, bcrypt |
-| AI Integration | AI API |
-| File Storage | Cloudinary |
-| Charts | Recharts |
-| Version Control | Git, GitHub |
-| Deployment | Vercel, Render |
+1. Architecture Overview 
+HIT Expense Tracker is an AI-powered web application developed to manage personal income and expenses. The system follows a Three-Tier Architecture, which separates the application into Presentation Layer, Application Layer and Data Layer.
 
-## 3. System Architecture
+2. Presentation Layer (Frontend)
+The frontend is developed using React.js, TypeScript and Tailwind CSS.
 
-The HIT Expense Tracker follows a three-tier architecture.
+Responsibilities:
+- User registration and login.
+- Display dashboard and financial reports.
+- Manage income and expenses.
+- Manage wallets and budgets.
+- Provide AI receipt scanning and chatbot interface.
+- 
+3. Application Layer (Backend)
+The backend is developed using Node.js and Express.js. It handles business logic and communication between frontend and database.
 
-### Presentation Layer
-- User interface
-- Login and registration
-- Dashboard
-- Transaction management
-- Budget management
-- Reports and charts
-- AI assistant
-
-### Application Layer
-- API handling
-- User authentication
-- Transaction processing
-- Budget calculations
-- AI service integration
-- Business logic
-
-### Data Layer
-- PostgreSQL database
-- User information
-- Wallet details
-- Transaction records
-- Budget information
-- Group expenses
-
-## 4. Architecture Diagram
-
-```mermaid
-flowchart TD
-    A[User] --> B[React Frontend]
-    B --> C[Node.js and Express Backend]
-    C --> D[Authentication]
-    C --> E[Business Logic]
-    E --> F[Prisma ORM]
-    F --> G[(PostgreSQL Database)]
-    E --> H[AI API]
-    E --> I[Cloudinary Storage]
-```
-
-## 5. Frontend Architecture
-
-The frontend is developed using React.js and TypeScript.
-
-Main modules:
-
-- Authentication Module
-- Dashboard Module
-- Wallet Management
-- Transaction Management
-- Category Management
-- Budget Management
-- Reports and Analytics
-- AI Assistant
-- Group Expense Management
-
-The frontend communicates with the backend through REST APIs.
-
-## 6. Backend Architecture
-
-The backend is developed using Node.js and Express.js.
-
-Main modules:
-
-- Authentication and Authorization
-- User Management
-- Wallet Management
+Main Modules:
+- Authentication Management
+- Wallet and Category Management
 - Transaction Management
 - Budget Management
+- Dashboard Management
 - AI Integration
 - Group Expense Management
-- Report Generation
+- CSV Export
+4. Data Layer (Database)
+PostgreSQL is used to store and manage application data. Prisma ORM is used for database communication.
 
-The backend validates user requests, processes business logic and communicates with the database.
-
-## 7. Database Architecture
-
-PostgreSQL is used to store application data. Prisma ORM is used to communicate with the database.
-
-Main database entities:
-
+Main Tables:
 - User
 - Wallet
-- Transaction
 - Category
+- Transaction
 - Budget
+- RecurringRule
 - Group
-- Group Member
-- Shared Expense
+- GroupMember
+- SharedExpense
+- ExpenseSplit
+5. AI Integration
+The system integrates an external AI provider such as OpenAI, Claude or Gemini.
 
-Each user's financial information is managed separately using user-based access control.
+AI functionalities include:
+- Receipt scanning and data extraction.
+- Natural language expense entry.
+- Automatic category suggestions.
+- Monthly spending insights.
+- AI financial chatbot.
+Cloudinary is used to store receipt images.
 
-## 8. AI Integration Architecture
+6. Security
+The application uses the following security mechanisms:
+- bcrypt for password hashing.
+- JWT for user authentication.
+- Zod for data validation.
+- Rate limiting for API protection.
+- User-level authorization for data privacy.
+  
+7. Deployment
+The application uses cloud-based deployment services.
+Component	Technology
+Frontend	Vercel
+Backend	Render
+Database	Neon / Supabase
+Image Storage	Cloudinary
+Source Control	GitHub
 
-AI features are integrated through an external AI API.
-
-Main AI features:
-
-1. **Receipt Scanning:** Extracts transaction information from receipt images.
-2. **AI Quick Add:** Converts natural-language input into transaction details.
-3. **Category Suggestion:** Suggests suitable transaction categories.
-4. **Monthly Insights:** Provides a summary of spending patterns.
-5. **AI Chatbot:** Answers questions about the user's financial information.
-
-AI-generated transaction details are reviewed by the user before saving.
-
-## 9. Authentication and Security
-
-The application uses JWT-based authentication.
-
-Security features:
-
-- Password hashing using bcrypt.
-- Access token and refresh token.
-- Protected API routes.
-- User-based data access.
-- Input validation.
-- Environment variables for sensitive credentials.
-
-## 10. Deployment Architecture
-
-The project uses GitHub for source code management.
-
-- Frontend: Vercel
-- Backend: Render
-- Database: PostgreSQL hosted on Neon or Supabase
-- Image Storage: Cloudinary
-- AI Service: External AI API
-
-```mermaid
-flowchart TD
-    A[Developer] --> B[GitHub Repository]
-    B --> C[Vercel]
-    B --> D[Render]
-    C --> D
-    D --> E[(PostgreSQL)]
-    D --> F[AI API]
-    D --> G[Cloudinary]
-```
-
-## 11. Conclusion
-
-The HIT Expense Tracker is designed to provide a simple and efficient way to manage personal finances. By combining React.js, Node.js, PostgreSQL and AI integration, the application helps users manage transactions, monitor budgets and understand their spending activities through a single platform.
+9. System Workflow
+10. User accesses the application through the frontend.
+11. Frontend sends requests to the backend API.
+12. Backend validates and processes the requests.
+13. Database stores or retrieves the required information.
+14. AI services process receipt images and financial queries when required.
+15. Backend sends the response to the frontend.
+16. Frontend displays the updated financial information.
